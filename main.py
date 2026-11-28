@@ -211,7 +211,14 @@ def process_command_array(parts):
             else:
                 add_sys_message("Usage: !cmd <command>")
 
-        
+        case "!acmd":
+            if args:
+                # runs a command WITH ADMIN in cmd
+                command_to_run = "cmd /k " + " ".join(args)
+                run_dialog_command_admin(command_to_run)
+            else:
+                add_sys_message("Usage: !acmd <command>")      
+
         case "!move":
             if len(args) == 2:
                 try:
@@ -351,6 +358,16 @@ def run_dialog_command(thing_to_run):
     type_text(thing_to_run)
     time.sleep(0.2)
     press_key(get_key_scancode("enter"))
+
+def run_dialog_command_admin(thing_to_run):
+    # open windows run dialog (ADMIN)
+    combo(["win", "r"])
+    time.sleep(0.8)
+    type_text(thing_to_run)
+    time.sleep(0.2)
+    combo(["ctrl", "shift", "enter"])
+    time.sleep(1.5)
+    combo(["alt", "y"]) 
 
 def move_mouse(x, y):
     # ignore this this is just so i know how to use mouse
@@ -513,3 +530,4 @@ if __name__ == "__main__":
     thread = threading.Thread(target=fetch_chat, daemon=True) 
     thread.start()
     app.run(debug=False, port=5000)
+    
