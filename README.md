@@ -83,5 +83,7 @@ COMMANDS:
 
 !cmd [text] (opens run and puts cmd - whatever text you put here)
 
+!acmd [text] (same as !cmd but runs as administrator)
+
 !run [thing to run in win r]
 ```
